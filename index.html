@@ -80,6 +80,7 @@ textarea{min-height:150px;resize:vertical;display:block}
 .texto{background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .firma{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:2px solid var(--uva);border-radius:10px;overflow:hidden}
 .firma label{position:relative;text-align:center;padding:11px 4px;font-weight:600;cursor:pointer}
+.firma label+label{border-left:2px solid var(--uva)}
 .firma input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .firma label:has(:checked){background:var(--uva);color:#fff}
 .firma label:has(:focus-visible){outline:3px solid var(--rojo);outline-offset:-5px}
@@ -157,10 +158,10 @@ textarea{min-height:150px;resize:vertical;display:block}
       <fieldset>
         <legend data-t="firmas">¿Lo firmas?</legend>
         <div class="firma">
-          <label><input type="radio" name="firma" value="si" checked><span data-t="connombre">Con mi nombre</span></label>
+          <label><input type="radio" name="firma" value="si"><span data-t="connombre">Con mi nombre</span></label>
           <label><input type="radio" name="firma" value="no"><span data-t="anonimo">Anónimo</span></label>
         </div>
-        <input type="text" id="nombre" maxlength="60" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name">
+        <input type="text" id="nombre" hidden maxlength="60" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name">
         <p id="anonota" data-t="anonota" hidden>No se guardará tu nombre ni la hora a la que lo envías.</p>
       </fieldset>
       <p class="error" id="error" role="alert" hidden></p>
@@ -214,7 +215,7 @@ es:{doc:"Deseos para {n} 2027", aviso:"Modo de prueba: los deseos no se envían 
   compartir:"¿Qué le deseas a {n} para 2027? Déjaselo en su buzón", copiado:"Enlace copiado", copia:"Copia el enlace de la barra de direcciones",
   eMala:"Una de las fotos no se puede leer. Prueba con otra, o hazle una captura de pantalla y sube esa.", eMax:"Caben tres fotos como máximo. He añadido las primeras.",
   ePrep:"Las fotos se están preparando. Prueba en un momento.", eFalta1:"Te falta repartir 1 corazón.", eFalta:"Te falta repartir {q} corazones.",
-  eEnlace:"Ese enlace no parece completo. Cópialo otra vez o bórralo.", eVacio:"Escríbeme tu deseo, o añade una foto o un enlace.",
+  eEnlace:"Ese enlace no parece completo. Cópialo otra vez o bórralo.", eVacio:"Déjame algo: corazones, un mensaje, una foto o un enlace.", eAlgo:"Escríbeme tu deseo, o añade una foto o un enlace.", eFirma:"Elige si lo firmas con tu nombre o anónimo.",
   eNombre:"Escribe tu nombre o elige Anónimo.", eLleno:"El buzón está lleno. Avísame, por favor.", eRed:"No ha llegado al buzón. Comprueba la conexión y vuelve a pulsar; tu carta sigue aquí."},
 ca:{doc:"Desitjos per a la {n} 2027", aviso:"Mode de prova: els desitjos no s’envien a ningú.", titulo:"Desitjos per a la {n}",
   intro:"Què em desitges per al 2027? Deixa-m’ho en aquesta bústia i ho obriré l’1 de gener.",
@@ -230,7 +231,7 @@ ca:{doc:"Desitjos per a la {n} 2027", aviso:"Mode de prova: els desitjos no s’
   compartir:"Què li desitges a la {n} per al 2027? Deixa-l’hi a la seva bústia", copiado:"Enllaç copiat", copia:"Copia l’enllaç de la barra d’adreces",
   eMala:"Una de les fotos no es pot llegir. Prova amb una altra, o fes-ne una captura de pantalla i puja-la.", eMax:"Hi caben tres fotos com a màxim. S’han afegit les primeres.",
   ePrep:"Les fotos s’estan preparant. Torna-ho a provar d’aquí a un moment.", eFalta1:"Et falta repartir 1 cor.", eFalta:"Et falta repartir {q} cors.",
-  eEnlace:"Aquest enllaç no sembla complet. Torna’l a copiar o esborra’l.", eVacio:"Escriu-me el teu desig, o afegeix una foto o un enllaç.",
+  eEnlace:"Aquest enllaç no sembla complet. Torna’l a copiar o esborra’l.", eVacio:"Deixa’m alguna cosa: cors, un missatge, una foto o un enllaç.", eAlgo:"Escriu-me el teu desig, o afegeix una foto o un enllaç.", eFirma:"Tria si el signes amb el teu nom o anònim.",
   eNombre:"Escriu el teu nom o tria Anònim.", eLleno:"La bústia és plena. Avisa’m, si us plau.", eRed:"No ha arribat a la bústia. Comprova la connexió i torna a prémer; la teva carta continua aquí."},
 fr:{doc:"Vœux pour {n} 2027", aviso:"Mode test : les vœux ne sont envoyés à personne.", titulo:"Vœux pour {n}",
   intro:"Que me souhaites-tu pour 2027 ? Glisse ton vœu dans cette boîte, je l’ouvrirai le 1er janvier.",
@@ -246,7 +247,7 @@ fr:{doc:"Vœux pour {n} 2027", aviso:"Mode test : les vœux ne sont envoyés à 
   compartir:"Que souhaites-tu à {n} pour 2027 ? Glisse ton vœu dans sa boîte", copiado:"Lien copié", copia:"Copie le lien dans la barre d’adresse",
   eMala:"Une des photos est illisible. Essaie avec une autre, ou fais-en une capture d’écran et ajoute-la.", eMax:"Trois photos au maximum. Les premières ont été ajoutées.",
   ePrep:"Les photos sont en préparation. Réessaie dans un instant.", eFalta1:"Il te reste 1 cœur à répartir.", eFalta:"Il te reste {q} cœurs à répartir.",
-  eEnlace:"Ce lien semble incomplet. Copie-le à nouveau ou efface-le.", eVacio:"Écris-moi ton vœu, ou ajoute une photo ou un lien.",
+  eEnlace:"Ce lien semble incomplet. Copie-le à nouveau ou efface-le.", eVacio:"Laisse-moi quelque chose : des cœurs, un mot, une photo ou un lien.", eAlgo:"Écris-moi ton vœu, ou ajoute une photo ou un lien.", eFirma:"Choisis : avec ton nom ou anonyme.",
   eNombre:"Écris ton nom ou choisis Anonyme.", eLleno:"La boîte est pleine. Préviens-moi, s’il te plaît.", eRed:"Ton vœu n’est pas arrivé. Vérifie ta connexion et réessaie ; ta lettre est toujours là."}
 };
 // Idioma inicial: el del enlace (?fr, ?ca, ?es), el último elegido o el del móvil
@@ -342,8 +343,8 @@ function nuevoEnlace() {
   return i;
 }
 $("otroenlace").onclick = () => nuevoEnlace().focus();
-const anon = () => document.querySelector("[name=firma]:checked").value === "no";
-const verFirma = () => { $("nombre").hidden = anon(); $("anonota").hidden = !anon(); };
+const firma = () => document.querySelector("[name=firma]:checked")?.value; // "si", "no" o sin elegir
+const verFirma = () => { $("nombre").hidden = firma() !== "si"; $("anonota").hidden = firma() !== "no"; };
 document.querySelectorAll("[name=firma]").forEach(r => r.onchange = verFirma);
 function leerEnlaces() {
   return [...$("enlaces").children].map(i => i.value.trim()).filter(Boolean).map(v => {
@@ -359,19 +360,20 @@ $("carta").onsubmit = async e => {
   e.preventDefault(); fallo("");
   const q = quedan(), enlaces = leerEnlaces(), mensaje = $("mensaje").value.trim(), nombre = $("nombre").value.trim();
   if (cargando) return fallo(t("ePrep"));
-  if (q) return fallo(q === 1 ? t("eFalta1") : t("eFalta", q));
   if (enlaces.includes(null)) return fallo(t("eEnlace"));
-  if (!mensaje && !fotos.length && !enlaces.length) return fallo(t("eVacio"));
-  if (!anon() && !nombre) return fallo(t("eNombre"));
+  if (q === TOTAL && !mensaje && !fotos.length && !enlaces.length) return fallo(t("eVacio"));
+  if (!firma()) return fallo(t("eFirma"));
+  if (firma() === "si" && !nombre) return fallo(t("eNombre"));
   const b = $("enviar"); b.disabled = true; b.textContent = t("enviando");
   try {
-    await rpc("dejar_deseo", {d:{mensaje, enlaces, fotos, corazones:pts, nombre:anon() ? null : nombre}});
+    await rpc("dejar_deseo", {d:{mensaje, enlaces, fotos, corazones:pts, nombre:firma() === "si" ? nombre : null}});
     scrollTo({top:0, behavior:"instant"});
     $("carta").classList.add("dentro");
     setTimeout(() => { $("hueco").hidden = true; $("gracias").hidden = false; $("gt").focus({preventScroll:true}); },
       matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 950);
   } catch (err) {
-    fallo(t(err.message === "lleno" ? "eLleno" : "eRed"));
+    const m = err.message; // "corazones" y "vacio": la base de datos aún pide los 12 corazones y algo más
+    fallo(m === "corazones" && q ? (q === 1 ? t("eFalta1") : t("eFalta", q)) : t({lleno:"eLleno", vacio:"eAlgo"}[m] || "eRed"));
   }
   b.disabled = false; b.textContent = t("enviar");
 };
@@ -427,7 +429,7 @@ function abierto(ds) {
   const sum = Object.keys(AREAS).map(k => [k, ds.reduce((a, d) => a + (+d.corazones[k] || 0), 0)]).sort((a, b) => b[1] - a[1]);
   const res = el("div", {className:"hoja resumen"}, el("h2", {textContent:"Dónde quieren que triunfes"}));
   for (const [k, n] of sum) {
-    const barra = el("i"); barra.style.width = n / sum[0][1] * 100 + "%";
+    const barra = el("i"); barra.style.width = n / (sum[0][1] || 1) * 100 + "%";
     res.append(el("div", {}, el("span", {textContent:AREAS[k]}), barra, el("b", {textContent:n})));
   }
   const lista = el("div"), abrirse = [];
@@ -470,7 +472,7 @@ async function carta(d, entera) {
   const ul = el("ul");
   for (const [k, n] of Object.entries(d.corazones).sort((a, b) => b[1] - a[1]))
     if (n > 0 && AREAS[k]) ul.append(el("li", {}, AREAS[k], el("div", {innerHTML:cor().repeat(Math.min(12, +n))})));
-  c.append(ul);
+  if (ul.children.length) c.append(ul);
   return c;
 }
 
