@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deseos para Lydia 2027</title>
+<meta name="description" content="Déjame un deseo, deixa’m un desig, laisse-moi un vœu. Se abre el 1 de enero.">
+<meta property="og:title" content="Lydia 2027: deseos, desitjos, vœux">
+<meta property="og:description" content="Déjame un deseo, deixa’m un desig, laisse-moi un vœu. Se abre el 1 de enero.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc81e">
+
+<script>
+// ───────── CONFIGURACIÓN: rellena estas dos líneas con los datos de tu proyecto de Supabase ─────────
+const CONFIG = {
+  url:   "",   // Project URL, por ejemplo https://abcdefgh.supabase.co
+  clave: "",   // Clave pública: "Publishable key" (o "anon public"). NUNCA la "secret" ni la "service_role"
+  para:  "Lydia"
+};
+// Con las dos líneas vacías, la app funciona en modo de prueba y no envía nada.
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sol:#ffc81e;--sol2:#f0ad00;--uva:#3b1030;--rojo:#d81e3a;--papel:#fff;--rosa:#fde6ea;--gris:#76586d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--sol)}
+body{margin:0;background:var(--sol);color:var(--uva);font:17px/1.5 Asap,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,legend{font-family:Sansita,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,14.5vw,68px);letter-spacing:-.02em}
+h2,legend{font-size:27px;padding:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--uva);outline-offset:3px}
+.cor{width:1em;height:1em;fill:currentColor;flex:none;display:block}
+main{max-width:520px;margin:auto;padding:0 16px 48px}
+.idiomas{display:flex;justify-content:flex-end;gap:4px;padding:12px 0 0;margin-right:-6px}
+.idiomas button{border:0;background:none;border-radius:22px;min-height:44px;padding:0 13px;font-weight:600;font-size:16px}
+.idiomas [aria-pressed=true]{background:var(--uva);color:#fff}
+header{padding:36px 8px 26px}.idiomas+header{padding-top:16px}
+header p{margin-top:12px;max-width:34ch}
+.aviso{background:var(--uva);color:#fff;font-size:15px;padding:10px 16px;text-align:center}
+
+/* La ranura y la carta que asoma */
+.ranura{position:relative;z-index:2;height:26px;border-radius:13px;background:var(--uva);box-shadow:0 0 0 7px var(--sol2)}
+.hueco{overflow:hidden;overflow:clip;margin:-13px 14px 0;padding-bottom:14px;position:relative;z-index:3}
+.carta{background:var(--papel);padding:34px 20px 24px;box-shadow:inset 0 14px 12px -10px #3b103059;border-radius:0 0 4px 4px}
+.carta.dentro{transform:translateY(-101%);transition:transform .9s cubic-bezier(.6,0,.8,.4)}
+fieldset{border:0;margin:0 0 34px;padding:0}
+fieldset>p{color:var(--gris);margin-top:8px;font-size:16px}
+
+/* Corazones */
+.bandeja{position:sticky;top:0;z-index:4;background:var(--papel);padding:12px 0 10px;display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;color:var(--rojo);font-size:min(20px,(100vw - 136px)/12)}
+.bandeja .cor.gastado{fill:none;stroke:#d9b9c3;stroke-width:1.6}
+.bandeja span{flex-basis:100%;color:var(--uva);font-size:16px;font-weight:600}
+.area{display:grid;grid-template-columns:1fr 44px 44px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #ecdfe5}
+.area b{font-weight:600;font-size:18px;display:block;line-height:1.3}
+.area .fila{display:flex;flex-wrap:wrap;gap:2px;color:var(--rojo);font-size:15px;min-height:17px}
+.area .fila .cor:last-child{animation:pum .25s}
+@keyframes pum{from{transform:scale(.2)}70%{transform:scale(1.35)}}
+.area button{width:44px;height:44px;border-radius:50%;border:2px solid var(--uva);background:none;font-size:24px;line-height:1;padding:0}
+.area button.mas{background:var(--rojo);border-color:var(--rojo);color:#fff;display:grid;place-items:center}
+.area button:disabled{opacity:.28;cursor:default}
+
+textarea,input[type=text],input[type=url],input[type=password]{width:100%;border:2px solid var(--uva);border-radius:10px;background:#fff;padding:12px 14px;font-size:17px;margin-top:12px}
+textarea{min-height:150px;resize:vertical;display:block}
+::placeholder{color:#8f7387;opacity:1}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fotos>*{aspect-ratio:1;border-radius:10px;position:relative}
+.fotos img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.fotos button{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.fotos button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--uva);color:#fff;line-height:26px;font-size:19px}
+.subir{border:2px dashed var(--uva);display:grid;place-content:center;text-align:center;font-weight:600;font-size:15px;line-height:1.25;cursor:pointer;padding:6px}
+.subir:focus-within{outline:3px solid var(--uva);outline-offset:3px}
+.subir input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.texto{background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.firma{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:2px solid var(--uva);border-radius:10px;overflow:hidden}
+.firma label{position:relative;text-align:center;padding:11px 4px;font-weight:600;cursor:pointer}
+.firma input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.firma label:has(:checked){background:var(--uva);color:#fff}
+.firma label:has(:focus-visible){outline:3px solid var(--rojo);outline-offset:-5px}
+.grande{display:block;width:100%;border:0;border-radius:12px;background:var(--rojo);color:#fff;font:800 23px Sansita,Georgia,serif;padding:15px;min-height:58px}
+.grande:disabled{opacity:.6}
+.grande.uva{background:var(--uva)}
+.error{color:#b00f2b;font-weight:600;margin:0 0 14px}
+.nota{font-size:15px;color:var(--gris);margin-top:14px}
+
+.gracias{padding:44px 8px 0;text-align:center}
+.gracias>.cor{font-size:76px;color:var(--rojo);margin:0 auto 14px}
+.gracias p{margin:12px auto 26px;max-width:30ch}
+.gracias .texto{margin-top:10px}
+
+/* Abrir el buzón */
+.hoja{background:var(--papel);border-radius:6px;padding:24px 20px;margin-bottom:18px}
+.hoja .grande{margin-top:16px}
+.numero{font:800 84px/1 Sansita,Georgia,serif}
+.resumen div{display:grid;grid-template-columns:84px 1fr 34px;gap:10px;align-items:center;margin-top:12px}
+.resumen i{display:block;height:20px;border-radius:0 10px 10px 0;background:var(--rojo);min-width:3px}
+.resumen b{text-align:right}
+.sobre{display:block;width:100%;border:0;padding:0;border-radius:6px;background:#fff;position:relative;height:150px;margin-bottom:18px;overflow:hidden;text-align:left}
+.sobre svg.solapa{position:absolute;inset:0;width:100%;height:100%}
+.sobre .cor{position:absolute;left:50%;top:69px;transform:translate(-50%,-50%);font-size:40px;color:var(--rojo)}
+.sobre span{position:absolute;left:18px;right:18px;bottom:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deseo h2{overflow-wrap:anywhere}
+.deseo .msg{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;font-size:18px}
+.deseo img{width:100%;display:block;border-radius:6px;margin-top:14px}
+.deseo a{display:block;color:#b00f2b;font-weight:600;overflow-wrap:anywhere;margin-top:12px}
+.deseo ul{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #ecdfe5;display:grid;gap:6px}
+.deseo li{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center}
+.deseo li div{display:flex;flex-wrap:wrap;gap:2px;color:var(--rojo);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="c" viewBox="-1 -1 26 24"><path d="M12 21.5C5 16 .8 12 .8 7.1.8 3.6 3.5 1 6.8 1 9 1 11 2.200 12 4.1 13 2.2 15 1 17.2 1c3.3 0 6 2.6 6 6.100C23.200 12 19 16 12 21.500z"/></symbol></svg>
+<div class="aviso" id="aviso" data-t="aviso" hidden>Modo de prueba: los deseos no se envían a nadie.</div>
+
+<main id="echar">
+  <nav class="idiomas" id="idiomas" aria-label="Idioma, llengua, langue">
+    <button type="button" lang="es" data-l="es">Español</button>
+    <button type="button" lang="ca" data-l="ca">Català</button>
+    <button type="button" lang="fr" data-l="fr">Français</button>
+  </nav>
+  <header>
+    <h1 data-t="titulo">Deseos para Lydia</h1>
+    <p data-t="intro"></p>
+  </header>
+  <div class="ranura"></div>
+  <div class="hueco" id="hueco">
+    <form class="carta" id="carta" novalidate>
+      <fieldset>
+        <legend data-t="preg">¿Dónde quieres que triunfe en 2027?</legend>
+        <p data-t="reparte">Tienes 12 corazones para mí, uno por cada uva. Repártelos donde más suerte me desees.</p>
+        <div class="bandeja" id="bandeja" aria-live="polite"></div>
+        <div id="areas"></div>
+      </fieldset>
+      <fieldset>
+        <legend><label for="mensaje" data-t="pregm">¿Qué me deseas para el 2027?</label></legend>
+        <textarea id="mensaje" maxlength="3000" placeholder="Lydia, para 2027 te deseo…"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend data-t="fotos">Añade fotos</legend>
+        <p data-t="fotosn">Una nuestra, o una que me vaya a gustar. Hasta tres.</p>
+        <div class="fotos" id="fotos"></div>
+        <p class="error" id="errorf" role="alert" style="margin:12px 0 0;color:#b00f2b" hidden></p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="enlace">Pon un enlace</legend>
+        <p data-t="enlacen">Una canción, un vídeo, un sitio al que tengo que ir…</p>
+        <div id="enlaces"></div>
+        <button type="button" class="texto" id="otroenlace" data-t="otroenlace">Añadir otro enlace</button>
+      </fieldset>
+      <fieldset>
+        <legend data-t="firmas">¿Lo firmas?</legend>
+        <div class="firma">
+          <label><input type="radio" name="firma" value="si" checked><span data-t="connombre">Con mi nombre</span></label>
+          <label><input type="radio" name="firma" value="no"><span data-t="anonimo">Anónimo</span></label>
+        </div>
+        <input type="text" id="nombre" maxlength="60" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name">
+        <p id="anonota" data-t="anonota" hidden>No se guardará tu nombre ni la hora a la que lo envías.</p>
+      </fieldset>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="grande" id="enviar" data-t="enviar">Echar al buzón</button>
+      <p class="nota" data-t="priv"></p>
+    </form>
+  </div>
+  <section class="gracias" id="gracias" hidden>
+    <svg class="cor" aria-hidden="true"><use href="#c"/></svg>
+    <h2 tabindex="-1" id="gt" data-t="gt">Tu deseo ya está dentro</h2>
+    <p data-t="gp"></p>
+    <button class="grande uva" id="pasar" data-t="pasar">Pasar el buzón a alguien</button>
+    <button class="texto" id="otro" data-t="otro">Echar otro deseo</button>
+  </section>
+</main>
+
+<main id="abrir" hidden>
+  <header><h1 id="at">Abre tu buzón</h1></header>
+  <form class="hoja" id="entrar">
+    <h2><label for="llave">Tu clave</label></h2>
+    <input type="password" id="llave" autocomplete="current-password">
+    <p class="error" id="error2" role="alert" style="margin:12px 0 0" hidden></p>
+    <button class="grande" id="entrarb">Abrir el buzón</button>
+  </form>
+  <div id="dentro"></div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const AREAS = {amor:"Amor", salud:"Salud", trabajo:"Trabajo", dinero:"Dinero", amistad:"Amistad", aventura:"Aventura"};
+const TOTAL = 12, MAXF = 3;
+const PRUEBA = !CONFIG.url || !CONFIG.clave;
+const cor = c => `<svg class="cor ${c||""}" aria-hidden="true"><use href="#c"/></svg>`;
+const el = (t, props, ...h) => { const e = Object.assign(document.createElement(t), props); e.append(...h); return e; };
+
+$("aviso").hidden = !PRUEBA;
+/* ── Idiomas ({n} es el nombre, {q} un número) ── */
+const TXT = {
+es:{doc:"Deseos para {n} 2027", aviso:"Modo de prueba: los deseos no se envían a nadie.", titulo:"Deseos para {n}",
+  intro:"¿Qué me deseas para el 2027? Déjamelo en este buzón y lo abriré el 1 de enero.",
+  preg:"¿Dónde quieres que triunfe en 2027?", reparte:"Tienes 12 corazones para mí, uno por cada uva. Repártelos donde más suerte me desees.",
+  areas:["Amor","Salud","Trabajo","Dinero","Amistad","Aventura"], quedan:"Te quedan {q} corazones", queda1:"Te queda 1 corazón", todos:"Todos repartidos",
+  dar:"Dar un corazón a {q}", quitar:"Quitar un corazón a {q}",
+  pregm:"¿Qué me deseas para el 2027?", ph:"{n}, para 2027 te deseo…", fotos:"Añade fotos", fotosn:"Una nuestra, o una que me vaya a gustar. Hasta tres.",
+  elegir:"Elegir foto", otrafoto:"Otra foto", foto:"Foto {q}", quitarfoto:"Quitar foto {q}",
+  enlace:"Pon un enlace", enlacen:"Una canción, un vídeo, un sitio al que tengo que ir…", phenlace:"Pega aquí el enlace", otroenlace:"Añadir otro enlace",
+  firmas:"¿Lo firmas?", connombre:"Con mi nombre", anonimo:"Anónimo", tunombre:"Tu nombre", anonota:"No se guardará tu nombre ni la hora a la que lo envías.",
+  enviar:"Echar al buzón", enviando:"Echando al buzón…", priv:"Solo yo podré leerlo.",
+  gt:"Tu deseo ya está dentro", gp:"Lo leeré cuando abra el buzón, a partir del 1 de enero. ¡Gracias!", pasar:"Pasar el buzón a alguien", otro:"Echar otro deseo",
+  compartir:"¿Qué le deseas a {n} para 2027? Déjaselo en su buzón", copiado:"Enlace copiado", copia:"Copia el enlace de la barra de direcciones",
+  eMala:"Una de las fotos no se puede leer. Prueba con otra, o hazle una captura de pantalla y sube esa.", eMax:"Caben tres fotos como máximo. He añadido las primeras.",
+  ePrep:"Las fotos se están preparando. Prueba en un momento.", eFalta1:"Te falta repartir 1 corazón.", eFalta:"Te falta repartir {q} corazones.",
+  eEnlace:"Ese enlace no parece completo. Cópialo otra vez o bórralo.", eVacio:"Escríbeme tu deseo, o añade una foto o un enlace.",
+  eNombre:"Escribe tu nombre o elige Anónimo.", eLleno:"El buzón está lleno. Avísame, por favor.", eRed:"No ha llegado al buzón. Comprueba la conexión y vuelve a pulsar; tu carta sigue aquí."},
+ca:{doc:"Desitjos per a la {n} 2027", aviso:"Mode de prova: els desitjos no s’envien a ningú.", titulo:"Desitjos per a la {n}",
+  intro:"Què em desitges per al 2027? Deixa-m’ho en aquesta bústia i ho obriré l’1 de gener.",
+  preg:"On vols que triomfi el 2027?", reparte:"Tens 12 cors per a mi, un per cada gra de raïm. Reparteix-los on més sort em desitgis.",
+  areas:["Amor","Salut","Feina","Diners","Amistat","Aventura"], quedan:"Et queden {q} cors", queda1:"Et queda 1 cor", todos:"Tots repartits",
+  dar:"Donar un cor a {q}", quitar:"Treure un cor a {q}",
+  pregm:"Què em desitges per al 2027?", ph:"{n}, per al 2027 et desitjo…", fotos:"Afegeix fotos", fotosn:"Una de nosaltres, o una que m’hagi d’agradar. Fins a tres.",
+  elegir:"Triar foto", otrafoto:"Una altra foto", foto:"Foto {q}", quitarfoto:"Treure la foto {q}",
+  enlace:"Posa un enllaç", enlacen:"Una cançó, un vídeo, un lloc on he d’anar…", phenlace:"Enganxa aquí l’enllaç", otroenlace:"Afegir un altre enllaç",
+  firmas:"El signes?", connombre:"Amb el meu nom", anonimo:"Anònim", tunombre:"El teu nom", anonota:"No es desarà el teu nom ni l’hora a què l’envies.",
+  enviar:"Tirar a la bústia", enviando:"Tirant a la bústia…", priv:"Només jo el podré llegir.",
+  gt:"El teu desig ja és a dins", gp:"El llegiré quan obri la bústia, a partir de l’1 de gener. Gràcies!", pasar:"Passar la bústia a algú", otro:"Tirar un altre desig",
+  compartir:"Què li desitges a la {n} per al 2027? Deixa-l’hi a la seva bústia", copiado:"Enllaç copiat", copia:"Copia l’enllaç de la barra d’adreces",
+  eMala:"Una de les fotos no es pot llegir. Prova amb una altra, o fes-ne una captura de pantalla i puja-la.", eMax:"Hi caben tres fotos com a màxim. S’han afegit les primeres.",
+  ePrep:"Les fotos s’estan preparant. Torna-ho a provar d’aquí a un moment.", eFalta1:"Et falta repartir 1 cor.", eFalta:"Et falta repartir {q} cors.",
+  eEnlace:"Aquest enllaç no sembla complet. Torna’l a copiar o esborra’l.", eVacio:"Escriu-me el teu desig, o afegeix una foto o un enllaç.",
+  eNombre:"Escriu el teu nom o tria Anònim.", eLleno:"La bústia és plena. Avisa’m, si us plau.", eRed:"No ha arribat a la bústia. Comprova la connexió i torna a prémer; la teva carta continua aquí."},
+fr:{doc:"Vœux pour {n} 2027", aviso:"Mode test : les vœux ne sont envoyés à personne.", titulo:"Vœux pour {n}",
+  intro:"Que me souhaites-tu pour 2027 ? Glisse ton vœu dans cette boîte, je l’ouvrirai le 1er janvier.",
+  preg:"Où veux-tu que je brille en 2027 ?", reparte:"Tu as 12 cœurs pour moi, comme les 12 raisins du Nouvel An espagnol. Répartis-les là où tu me souhaites le plus de chance.",
+  areas:["Amour","Santé","Travail","Argent","Amitié","Aventure"], quedan:"Il te reste {q} cœurs", queda1:"Il te reste 1 cœur", todos:"Tous les cœurs sont répartis",
+  dar:"Donner un cœur : {q}", quitar:"Retirer un cœur : {q}",
+  pregm:"Que me souhaites-tu pour 2027 ?", ph:"{n}, pour 2027 je te souhaite…", fotos:"Ajoute des photos", fotosn:"Une photo de nous, ou une qui me plaira. Trois au maximum.",
+  elegir:"Choisir une photo", otrafoto:"Autre photo", foto:"Photo {q}", quitarfoto:"Retirer la photo {q}",
+  enlace:"Mets un lien", enlacen:"Une chanson, une vidéo, un endroit où je dois aller…", phenlace:"Colle le lien ici", otroenlace:"Ajouter un autre lien",
+  firmas:"Tu signes ?", connombre:"Avec mon nom", anonimo:"Anonyme", tunombre:"Ton nom", anonota:"Ni ton nom ni l’heure d’envoi ne seront enregistrés.",
+  enviar:"Glisser dans la boîte", enviando:"Envoi en cours…", priv:"Je serai la seule à pouvoir le lire.",
+  gt:"Ton vœu est dans la boîte", gp:"Je le lirai quand j’ouvrirai la boîte, à partir du 1er janvier. Merci !", pasar:"Partager la boîte", otro:"Glisser un autre vœu",
+  compartir:"Que souhaites-tu à {n} pour 2027 ? Glisse ton vœu dans sa boîte", copiado:"Lien copié", copia:"Copie le lien dans la barre d’adresse",
+  eMala:"Une des photos est illisible. Essaie avec une autre, ou fais-en une capture d’écran et ajoute-la.", eMax:"Trois photos au maximum. Les premières ont été ajoutées.",
+  ePrep:"Les photos sont en préparation. Réessaie dans un instant.", eFalta1:"Il te reste 1 cœur à répartir.", eFalta:"Il te reste {q} cœurs à répartir.",
+  eEnlace:"Ce lien semble incomplet. Copie-le à nouveau ou efface-le.", eVacio:"Écris-moi ton vœu, ou ajoute une photo ou un lien.",
+  eNombre:"Écris ton nom ou choisis Anonyme.", eLleno:"La boîte est pleine. Préviens-moi, s’il te plaît.", eRed:"Ton vœu n’est pas arrivé. Vérifie ta connexion et réessaie ; ta lettre est toujours là."}
+};
+// Idioma inicial: el del enlace (?fr, ?ca, ?es), el último elegido o el del móvil
+let L = (() => {
+  const enl = location.search.slice(1, 3); let g; try { g = localStorage.idioma; } catch {}
+  return [enl, g, ...(navigator.languages || []).map(x => x.slice(0, 2))].find(x => Object.hasOwn(TXT, x)) || "es";
+})();
+const t = (k, q) => TXT[L][k].replaceAll("{n}", CONFIG.para).replaceAll("{q}", q);
+
+/* ── Comunicación con la base de datos ── */
+const demo = [];
+async function rpc(fn, args) {
+  if (PRUEBA) return demoRpc(fn, args);
+  const h = {"Content-Type":"application/json", apikey:CONFIG.clave};
+  if (CONFIG.clave.startsWith("eyJ")) h.Authorization = "Bearer " + CONFIG.clave;
+  const r = await fetch(CONFIG.url.trim().replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, {method:"POST", headers:h, body:JSON.stringify(args)});
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j?.message || "red");
+  return j;
+}
+async function demoRpc(fn, a) {
+  if (fn === "dejar_deseo") { demo.push({...a.d, id:"d" + demo.length, nfotos:a.d.fotos.length}); return true; }
+  const ej = [
+    {id:"e1", nombre:"Marta (ejemplo)", mensaje:"Lydia, que este año por fin hagas ese viaje que llevas tres veranos aplazando.", enlaces:[], corazones:{aventura:6, amistad:4, salud:2}, nfotos:0},
+    {id:"e2", nombre:null, mensaje:"Te deseo mucha salud y pocas reuniones. (Ejemplo)", enlaces:["https://www.youtube.com"], corazones:{salud:8, trabajo:3, amor:1}, nfotos:0}];
+  if (fn === "abrir_buzon") return {abierto:true, total:demo.length + 2, deseos:[...demo, ...ej]};
+  return demo.find(d => d.id === a.deseo)?.fotos || [];
+}
+
+/* ── Corazones ── */
+let pts = {};
+const filas = {};
+for (const [k, n] of Object.entries(AREAS)) {
+  const fila = el("div", {className:"fila"}), cuenta = el("b", {textContent:n});
+  const menos = el("button", {type:"button", textContent:"−", onclick:() => mover(k, -1)});
+  const mas = el("button", {type:"button", className:"mas", innerHTML:cor(), onclick:() => mover(k, 1)});
+  filas[k] = {fila, menos, mas, cuenta};
+  $("areas").append(el("div", {className:"area"}, el("div", {}, cuenta, fila), menos, mas));
+}
+const quedan = () => TOTAL - Object.values(pts).reduce((a, b) => a + b, 0);
+function mover(k, d) {
+  const n = (pts[k] || 0) + d;
+  if (n < 0 || (d > 0 && !quedan())) return;
+  pts[k] = n;
+  if (d > 0) filas[k].fila.insertAdjacentHTML("beforeend", cor()); else filas[k].fila.lastChild.remove();
+  pintar();
+}
+function pintar() {
+  const q = quedan();
+  $("bandeja").innerHTML = `<span>${q ? (q === 1 ? t("queda1") : t("quedan", q)) : t("todos")}</span>` +
+    Array.from({length:TOTAL}, (_, i) => cor(i < q ? "" : "gastado")).join("");
+  for (const k in filas) { filas[k].menos.disabled = !pts[k]; filas[k].mas.disabled = !q; }
+}
+
+/* ── Fotos: se reducen en el propio móvil antes de enviarlas ── */
+let fotos = [], cargando = 0;
+async function reducir(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    for (let lado = 1400, q = .8; ; lado *= .8, q = .7) {
+      const s = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = el("canvas", {width:Math.max(1, Math.round(im.naturalWidth * s)), height:Math.max(1, Math.round(im.naturalHeight * s))});
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const d = c.toDataURL("image/jpeg", q);
+      if (d.length < 500000 || lado < 300) return d;
+    }
+  } finally { URL.revokeObjectURL(u); }
+}
+async function elegir(e) {
+  const libres = MAXF - fotos.length, todas = [...e.target.files], fs = todas.slice(0, libres);
+  let mal = 0; cargando++; falloFoto("");
+  for (const f of fs) { try { fotos.push(await reducir(f)); } catch { mal++; } }
+  cargando--; verFotos();
+  if (mal) falloFoto(t("eMala"));
+  else if (todas.length > libres) falloFoto(t("eMax"));
+}
+function verFotos() {
+  $("fotos").replaceChildren(...fotos.map((f, i) => {
+    const b = el("button", {type:"button", innerHTML:"<i>×</i>", onclick:() => { fotos.splice(i, 1); verFotos(); }});
+    b.setAttribute("aria-label", t("quitarfoto", i + 1));
+    return el("div", {}, el("img", {src:f, alt:t("foto", i + 1)}), b);
+  }));
+  if (fotos.length < MAXF) $("fotos").append(el("label", {className:"subir"}, t(fotos.length ? "otrafoto" : "elegir"),
+    el("input", {type:"file", id:"archivo", accept:"image/*", multiple:true, onchange:elegir})));
+}
+
+/* ── Enlaces y firma ── */
+function nuevoEnlace() {
+  const i = el("input", {type:"url", placeholder:t("phenlace"), maxLength:1000, inputMode:"url", autocapitalize:"off"});
+  i.setAttribute("aria-label", t("phenlace")); $("enlaces").append(i);
+  $("otroenlace").hidden = $("enlaces").children.length >= 3;
+  return i;
+}
+$("otroenlace").onclick = () => nuevoEnlace().focus();
+const anon = () => document.querySelector("[name=firma]:checked").value === "no";
+const verFirma = () => { $("nombre").hidden = anon(); $("anonota").hidden = !anon(); };
+document.querySelectorAll("[name=firma]").forEach(r => r.onchange = verFirma);
+function leerEnlaces() {
+  return [...$("enlaces").children].map(i => i.value.trim()).filter(Boolean).map(v => {
+    const t = v.match(/https?:\/\/\S+/i)?.[0] || (/^[^\s:]+\.[^\s]{2,}$/.test(v) ? "https://" + v : null); // admite el texto que añaden las apps al compartir
+    try { return new URL(t).href; } catch { return null; }
+  });
+}
+
+/* ── Enviar ── */
+function falloFoto(t) { $("errorf").textContent = t; $("errorf").hidden = !t; }
+function fallo(t) { $("error").textContent = t; $("error").hidden = !t; }
+$("carta").onsubmit = async e => {
+  e.preventDefault(); fallo("");
+  const q = quedan(), enlaces = leerEnlaces(), mensaje = $("mensaje").value.trim(), nombre = $("nombre").value.trim();
+  if (cargando) return fallo(t("ePrep"));
+  if (q) return fallo(q === 1 ? t("eFalta1") : t("eFalta", q));
+  if (enlaces.includes(null)) return fallo(t("eEnlace"));
+  if (!mensaje && !fotos.length && !enlaces.length) return fallo(t("eVacio"));
+  if (!anon() && !nombre) return fallo(t("eNombre"));
+  const b = $("enviar"); b.disabled = true; b.textContent = t("enviando");
+  try {
+    await rpc("dejar_deseo", {d:{mensaje, enlaces, fotos, corazones:pts, nombre:anon() ? null : nombre}});
+    scrollTo({top:0, behavior:"instant"});
+    $("carta").classList.add("dentro");
+    setTimeout(() => { $("hueco").hidden = true; $("gracias").hidden = false; $("gt").focus({preventScroll:true}); },
+      matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 950);
+  } catch (err) {
+    fallo(t(err.message === "lleno" ? "eLleno" : "eRed"));
+  }
+  b.disabled = false; b.textContent = t("enviar");
+};
+function limpiar() {
+  $("carta").reset(); pts = {}; fotos = [];
+  for (const k in filas) filas[k].fila.replaceChildren();
+  $("enlaces").replaceChildren(); nuevoEnlace(); verFotos(); verFirma(); pintar(); fallo(""); falloFoto("");
+  $("carta").classList.remove("dentro"); $("hueco").hidden = false; $("gracias").hidden = true;
+}
+$("otro").onclick = () => { limpiar(); scrollTo(0, 0); };
+$("pasar").onclick = async () => {
+  const url = location.href.split(/[?#]/)[0] + "?" + L;
+  try {
+    if (navigator.share) return await navigator.share({title:document.title, text:t("compartir"), url});
+    await navigator.clipboard.writeText(url); $("pasar").textContent = t("copiado");
+  } catch (e) { if (e.name !== "AbortError") $("pasar").textContent = t("copia"); }
+};
+
+/* ── Abrir el buzón ── */
+let llave = "", reloj;
+const vistos = new Set((() => { try { return JSON.parse(localStorage.vistos || "[]"); } catch { return []; } })());
+const quien = d => d.nombre || "Anónimo";
+$("entrar").onsubmit = async e => {
+  e.preventDefault();
+  const b = $("entrarb"), err = $("error2"); err.hidden = true; b.disabled = true; llave = $("llave").value;
+  try {
+    const r = await rpc("abrir_buzon", {clave:llave});
+    if (r.error) throw new Error("clave");
+    $("entrar").hidden = true; r.abierto ? abierto(r.deseos) : cerrado(r);
+  } catch (x) {
+    err.textContent = x.message === "clave" ? "Esa clave no es la del buzón." : "No se puede conectar con el buzón. Vuelve a probar en un momento.";
+    err.hidden = false;
+  }
+  b.disabled = false;
+};
+function cerrado(r) {
+  $("at").textContent = "Todavía no";
+  const t = el("p");
+  const tic = () => {
+    const m = Math.ceil((new Date(r.abre) - Date.now()) / 60000);
+    if (m <= 0) { clearInterval(reloj); $("entrar").requestSubmit(); return; }
+    t.textContent = `Se abre en ${m >= 60 ? Math.floor(m / 60) + " h y " : ""}${m % 60} min.`;
+  };
+  $("dentro").replaceChildren(el("div", {className:"hoja"}, el("div", {className:"numero", textContent:r.total}),
+    el("h2", {textContent:r.total === 1 ? "deseo te espera dentro" : "deseos te esperan dentro"}), t));
+  clearInterval(reloj); reloj = setInterval(tic, 20000); tic();
+}
+function abierto(ds) {
+  clearInterval(reloj);
+  $("at").textContent = ds.length ? (ds.length === 1 ? "Tienes 1 deseo" : `Tienes ${ds.length} deseos`) : "Aún no hay deseos";
+  const cont = $("dentro"); cont.replaceChildren();
+  if (!ds.length) return cont.append(el("div", {className:"hoja", textContent:"Pasa el enlace del buzón y vuelve a mirar más tarde."}));
+  const sum = Object.keys(AREAS).map(k => [k, ds.reduce((a, d) => a + (+d.corazones[k] || 0), 0)]).sort((a, b) => b[1] - a[1]);
+  const res = el("div", {className:"hoja resumen"}, el("h2", {textContent:"Dónde quieren que triunfes"}));
+  for (const [k, n] of sum) {
+    const barra = el("i"); barra.style.width = n / sum[0][1] * 100 + "%";
+    res.append(el("div", {}, el("span", {textContent:AREAS[k]}), barra, el("b", {textContent:n})));
+  }
+  const lista = el("div"), abrirse = [];
+  for (const d of ds) {
+    const hueco = el("div"); lista.append(hueco);
+    const ver = async () => {
+      hueco.replaceChildren(await carta(d)); vistos.add(d.id);
+      try { localStorage.vistos = JSON.stringify([...vistos]); } catch {}
+    };
+    abrirse.push(ver);
+    if (vistos.has(d.id)) { ver(); continue; }
+    const s = el("button", {className:"sobre", innerHTML:`<svg class="solapa" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 48 100 0" fill="#fde6ea" stroke="#3b1030" stroke-width="1.500" vector-effect="non-scaling-stroke"/></svg>` + cor()}, el("span", {textContent:"De " + quien(d)}));
+    s.setAttribute("aria-label", "Abrir la carta de " + quien(d));
+    s.onclick = () => { s.disabled = true; ver(); };
+    hueco.append(s);
+  }
+  const copia = el("button", {className:"grande uva", textContent:"Guardar una copia de todo"});
+  copia.onclick = async () => {
+    copia.disabled = true; copia.textContent = "Preparando la copia…";
+    const cs = []; for (const d of ds) cs.push((await carta(d, true)).outerHTML);
+    const sprite = document.querySelector("symbol").parentNode.outerHTML;
+    const html = `<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mis deseos 2027</title><style>${document.querySelector("style").textContent}</style><body>${sprite}<main><header><h1>Deseos para 2027</h1></header>${res.outerHTML}${cs.join("")}</main></body></html>`;
+    const a = el("a", {href:URL.createObjectURL(new Blob([html], {type:"text/html"})), download:"deseos-2027.html"});
+    document.body.append(a); a.click(); a.remove();
+    copia.disabled = false; copia.textContent = "Guardar una copia de todo";
+  };
+  cont.append(res, lista, copia);
+}
+async function carta(d, entera) {
+  const c = el("article", {className:"hoja deseo"}, el("h2", {textContent:quien(d)}));
+  if (d.mensaje) c.append(el("p", {className:"msg", textContent:d.mensaje}));
+  for (const u of d.enlaces) if (/^https?:\/\//i.test(u)) c.append(el("a", {href:u, target:"_blank", rel:"noopener noreferrer", textContent:u}));
+  if (d.nfotos) {
+    const caja = el("div", {textContent:"Cargando fotos…"}); c.append(caja);
+    const p = rpc("fotos_deseo", {clave:llave, deseo:d.id}).then(
+      fs => caja.replaceChildren(...fs.filter(f => f.startsWith("data:image/jpeg;base64,")).map(f => el("img", {src:f, alt:"Foto de " + quien(d)}))),
+      () => caja.textContent = "Las fotos no han cargado. Recarga la página para verlas.");
+    if (entera) await p;
+  }
+  const ul = el("ul");
+  for (const [k, n] of Object.entries(d.corazones).sort((a, b) => b[1] - a[1]))
+    if (n > 0 && AREAS[k]) ul.append(el("li", {}, AREAS[k], el("div", {innerHTML:cor().repeat(Math.min(12, +n))})));
+  c.append(ul);
+  return c;
+}
+
+const ruta = () => { const a = location.hash === "#abrir"; $("abrir").hidden = !a; $("echar").hidden = a; };
+addEventListener("hashchange", ruta);
+
+function idioma(l) {
+  L = l; document.documentElement.lang = l; document.title = t("doc");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  Object.values(filas).forEach((f, i) => {
+    const a = TXT[l].areas[i]; f.cuenta.textContent = a;
+    f.menos.setAttribute("aria-label", t("quitar", a)); f.mas.setAttribute("aria-label", t("dar", a));
+  });
+  $("mensaje").placeholder = t("ph"); $("nombre").placeholder = t("tunombre"); $("nombre").setAttribute("aria-label", t("tunombre"));
+  for (const i of $("enlaces").children) { i.placeholder = t("phenlace"); i.setAttribute("aria-label", t("phenlace")); }
+  if ($("enviar").disabled) $("enviar").textContent = t("enviando");
+  verFotos(); pintar(); fallo(""); falloFoto("");
+}
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { idioma(b.dataset.l); try { localStorage.idioma = L; } catch {} });
+limpiar(); idioma(L); ruta();
+}
+</script>
+</body>
+</html>
